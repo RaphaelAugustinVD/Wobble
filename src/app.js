@@ -111,8 +111,10 @@ function frame(now) {
   if (audio) {
     audio.analyser.getFloatFrequencyData(spectrum);
     const b = beat.update(spectrum, audio.ctx.sampleRate / audio.analyser.fftSize, dt), s = settings.sensitivity;
-    level = b.bass.level * s;
+    // Mostly bass, with enough mid that songs without much bass still move.
+    level = (b.bass.level * 0.7 + b.mid.level * 0.4) * s;
     if (b.bass.hit) blob.hitBass(b.bass.hit * s);
+    if (b.mid.hit) blob.hitMid(b.mid.hit * s);
     if (b.treble.hit) blob.hitTreble(b.treble.hit * s);
   }
   blob.draw(dt, Math.min(1.5, level), settings.mode === 'cover');
@@ -125,6 +127,11 @@ showLabel();
 function demoBeat(ctx, out) {
   const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = noise.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  // A steady bassline and chord under the beat, as in a real song.
+  for (const [f, v] of [[55, 0.25], [110, 0.12], [440, 0.05], [554, 0.05], [659, 0.05]]) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = f; g.gain.value = v; o.connect(g).connect(out); o.start();
+  }
   let next = ctx.currentTime + 0.1, step = 0;
   const timer = setInterval(() => {
     if (ctx.state === 'closed') return clearInterval(timer);

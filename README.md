@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-7F77DD?style=for-the-badge&labelColor=26215C" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-7F77DD?style=for-the-badge&labelColor=26215C" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%26%2011-ED93B1?style=for-the-badge&labelColor=26215C" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/made%20with-Electron-FAC775?style=for-the-badge&labelColor=26215C" alt="Made with Electron">
 </p>

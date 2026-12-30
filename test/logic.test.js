@@ -24,6 +24,21 @@ test('finds each kick and hi-hat, loud or quiet', () => {
     assert.ok(Math.abs(h.treble - 20) <= 2, `treble ${h.treble}`);
   }
 });
+test('finds kicks over a loud, steady bassline', () => {
+  const b = new BeatDetector(); let n = 0, lo = 1, hi = 0;
+  for (let i = 0; i < 600; i++) {
+    const r = b.update(spec(0.2 + 0.15 * Math.exp(-(i % 30) / 5), 0.01), HZ, 1 / 60).bass;
+    n += !!r.hit;
+    if (i > 180) { lo = Math.min(lo, r.level); hi = Math.max(hi, r.level); }
+  }
+  assert.ok(Math.abs(n - 20) <= 1, `hits ${n}`);
+  assert.ok(hi - lo > 0.4, `level only moved ${hi - lo}`);
+});
+test('a steady hum does not keep the blob moving', () => {
+  const b = new BeatDetector(); let r;
+  for (let i = 0; i < 1200; i++) r = b.update(spec(0.2, 0.01), HZ, 1 / 60).bass;
+  assert.ok(r.level < 0.1, `level ${r.level}`);
+});
 test('silence makes no hits', () => assert.deepEqual(hits(1, true), { bass: 0, treble: 0 }));
 test('palette is always four valid colors', () => {
   const px = (...cs) => Uint8ClampedArray.from(cs.flatMap((c) => Array(50).fill([...c, 255]).flat()));
