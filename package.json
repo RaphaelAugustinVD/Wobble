@@ -1,7 +1,7 @@
 {
-  "name": "music-blob",
-  "productName": "Music Blob",
-  "version": "0.1.0",
+  "name": "wobble",
+  "productName": "Wobble",
+  "version": "1.0.0",
   "description": "A floating desktop blob that reacts to your music and wears your album art's colors",
   "main": "src/main.js",
   "private": true,

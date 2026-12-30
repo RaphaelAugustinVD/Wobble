@@ -1,33 +1,88 @@
-# Music Blob
+<p align="center">
+  <img src="wobble-banner.gif" alt="Wobble: your music, as a little blob on your desktop" width="100%">
+</p>
 
-A floating desktop blob that reacts to your computer's sound and takes its colors from the current cover.
-Needs Windows 10 (version 1809 or later) or Windows 11, and Node.js 22.12 or later.
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.0.0-7F77DD?style=for-the-badge&labelColor=26215C" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/Windows-10%20%26%2011-ED93B1?style=for-the-badge&labelColor=26215C" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/made%20with-Electron-FAC775?style=for-the-badge&labelColor=26215C" alt="Made with Electron">
+</p>
 
-## Run it
+<h3 align="center">Bass makes it ripple. Treble makes it sparkle.<br>Every song gives it new colors.</h3>
 
-1. Install the LTS version of Node.js from https://nodejs.org
-2. Double-click `Start Music Blob.bat`. The first run downloads about 150 MB or more, so give it a few minutes.
-3. Play something in Spotify on the same computer.
+<p align="center">
+  <a href="#get-wobble">Get Wobble</a> &nbsp;•&nbsp;
+  <a href="#use-it">Use it</a> &nbsp;•&nbsp;
+  <a href="#questions">Questions</a> &nbsp;•&nbsp;
+  <a href="#for-developers">For developers</a>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="wobble-colors.gif" alt="Blob in layered colors, rippling to a beat" width="49%">
+  <img src="wobble-cover.gif" alt="Blob filled with an album cover, rippling to a beat" width="49%">
+</p>
+<p align="center"><sub>Two styles: <b>Colors only</b> and <b>Cover inside</b>. Shown with the built-in demo.</sub></p>
+
+<br>
+
+<table>
+  <tr><td><b>Any music app</b></td><td>Moves to Spotify, YouTube or anything else playing on your PC</td></tr>
+  <tr><td><b>Colors from the cover</b></td><td>Matches the album art when your music app shares it with Windows</td></tr>
+  <tr><td><b>No login</b></td><td>Never asks for your Spotify account</td></tr>
+  <tr><td><b>Out of your way</b></td><td>Clicks around the blob go straight to your desktop</td></tr>
+  <tr><td><b>Private</b></td><td>Sound is never recorded, saved or sent anywhere</td></tr>
+</table>
+
+## Get Wobble
+
+1. Install [Node.js](https://nodejs.org) (22.12 or later).
+2. On this page, choose **Code → Download ZIP**, then extract it.
+3. Double-click **Start Wobble.bat** and play a song.
+
+> [!NOTE]
+> The first start takes a few minutes while it downloads what it needs. Wobble works on Windows 11, and on Windows 10 version 1809 or later.
 
 ## Use it
 
-- Drag the blob to move it. Clicks around it pass through to your desktop.
-- Hover to see the song.
-- Right-click for style, size, sensitivity, always on top and Quit.
+**Drag** to move it. **Hover** to see the song. **Right-click** for style, size, sensitivity, always on top and quit.
 
-## If something is off
+## Questions
 
-- No reaction to music: right-click, then Restart listening.
-- To check the blob without music, open a terminal in this folder and run `npm run demo`.
-  If the demo moves but Spotify doesn't move it, the problem is in listening to the sound.
+<details>
+<summary><b>Why isn't it reacting?</b></summary>
+<br>
 
-Sound is only measured live. Nothing is recorded, saved or sent anywhere.
+Right-click the blob and choose **Restart listening**. Music has to play on the same PC, so it can't hear Spotify on your phone or a speaker.
 
-## Files
+Still nothing? Run `npm run demo` in the project folder. If the demo moves, the problem is in hearing your PC's sound.
 
-- `src/main.js`: window, menu, sound access
-- `src/media.js`: reads the current song and cover from Windows
-- `src/beat.js`: finds bass and treble hits
-- `src/palette.js`: picks colors from the cover
-- `src/blob.js`: draws the blob
-- `src/app.js`: connects all of it
+</details>
+
+<details>
+<summary><b>Why does it move when no music is playing?</b></summary>
+<br>
+
+It hears everything on your PC, including videos and notifications.
+
+</details>
+
+<details>
+<summary><b>Why don't the colors change?</b></summary>
+<br>
+
+Your music app may not share its cover with Windows. Wobble uses its own colors when that happens.
+
+</details>
+
+## For developers
+
+```bash
+npm install
+npm start       # run Wobble
+npm run demo    # run with a silent made-up beat
+npm test        # run the tests
+```
+
+Built with [Electron](https://www.electronjs.org), the Web Audio API and [windows-smtc-monitor](https://github.com/LeagueTavern/node-windows-smtc-monitor). The code is in [`src`](src): `beat.js` finds the hits, `palette.js` picks the colors and `blob.js` draws the blob.

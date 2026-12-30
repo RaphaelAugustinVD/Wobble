@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const DEMO = new URLSearchParams(location.search).has('demo');
-const blob = new MusicBlob($('stage'));
+const blob = new Wobble($('stage'));
 const beat = new BeatDetector();
 let settings = { mode: 'colors', sensitivity: 1 };
 let audio = null, attempt = 0, spectrum, song = null, problem = '', hovering = false, dragging = false, through = false;

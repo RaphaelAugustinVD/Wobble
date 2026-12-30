@@ -43,7 +43,7 @@ function createWindow() {
   const size = SIZES[settings.size];
   win = new BrowserWindow({
     ...startPosition(size), width: size, height: size,
-    title: 'Music Blob', frame: false, transparent: true, hasShadow: false,
+    title: 'Wobble', frame: false, transparent: true, hasShadow: false,
     resizable: false, maximizable: false, fullscreenable: false, alwaysOnTop: settings.onTop,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false },
   });

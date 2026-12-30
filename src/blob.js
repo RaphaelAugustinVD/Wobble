@@ -1,5 +1,5 @@
 // Draws the blob. Everything is laid out on a 620 x 620 grid and scaled to the window.
-class MusicBlob {
+class Wobble {
   constructor(canvas) {
     this.canvas = canvas;
     this.g = canvas.getContext('2d');
