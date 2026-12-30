@@ -1,0 +1,19 @@
+{
+  "name": "music-blob",
+  "productName": "Music Blob",
+  "version": "0.1.0",
+  "description": "A floating desktop blob that reacts to your music and wears your album art's colors",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@coooookies/windows-smtc-monitor": "1.0.12"
+  },
+  "devDependencies": {
+    "electron": "45.8.3"
+  }
+}

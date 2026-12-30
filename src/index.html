@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+<title>Music Blob</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;user-select:none;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#label{position:absolute;left:50%;bottom:6px;transform:translate(-50%,6px);max-width:calc(100% - 44px);box-sizing:border-box;padding:6px 14px;border-radius:14px;background:#17171cf0;color:#fff;text-align:center;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}
+#label.on{opacity:1;transform:translate(-50%,0)}
+#label div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#label.wrap div{white-space:normal}
+#title{font-size:13px;font-weight:600}
+#artist{font-size:12px;color:#d0d0d8}
+#artist:empty{display:none}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="label"><div id="title"></div><div id="artist"></div></div>
+<script src="beat.js"></script>
+<script src="palette.js"></script>
+<script src="blob.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
